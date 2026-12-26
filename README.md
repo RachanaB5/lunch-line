@@ -2,6 +2,10 @@
 
 Colleges give everyone the same lunch break, so the canteen gets a whole day's crowd in ten minutes. Lunch Line plays your college's queue and finds the smallest timetable change that gets nearly everyone fed.
 
+Live site: https://lunch-line-tool.vercel.app
+
+Demo video: https://youtu.be/x61wsI_G3Go
+
 1. Enter each group, how many students it has and when its break begins.
 2. Watch the same lunch played twice: with today's timetable, and with the change.
 3. Print one page for the office, or send a link that opens with your numbers.
