@@ -34,6 +34,14 @@ For simple queues the right answer is known. The tests compare the simulator wit
 * four counters, against Erlang C
 * one counter with a fixed serving time, against Pollaczek and Khinchine
 
+`npm run accuracy` averages five long runs of each. These are mean waits, with the serving time as the unit:
+
+| | Formula | Simulator |
+|---|---|---|
+| One counter | 4.00 | 4.05 |
+| Four counters | 0.75 | 0.76 |
+| One counter, fixed serving time | 2.00 | 1.99 |
+
 Other tests check that nobody is lost, that students are served in the order they arrive, that no counter rests while someone waits, that more counters never make lunch worse, and that the search never makes lunch worse.
 
 ## Run it

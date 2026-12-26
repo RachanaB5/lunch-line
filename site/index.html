@@ -50,6 +50,7 @@
           <div class="field"><label class="title-4" for="seconds">Time to serve one student</label><div class="unit"><input id="seconds" type="number" inputmode="numeric" min="2" max="120"><span class="body-6 soft">seconds</span><button class="btn plain button-sm" type="button" data-timer>Time it</button></div><p class="err caption-1" data-err="seconds"></p></div>
         </div>
         <div class="timer" hidden><p class="body-3">Stand near one counter. Tap each time a student leaves it with food.</p><button class="btn main button-md" type="button" data-tap>Tap</button><p class="caption-1 num" data-taps role="status"></p><button class="btn plain button-sm" type="button" data-use disabled>Use this time</button></div>
+        <div class="short" id="short"></div>
       </div>
       <div>
         <div class="groups" role="group" aria-label="Groups of students"></div>
@@ -79,7 +80,7 @@
 
     <section class="band wrap faq" id="questions">
       <h2 class="heading-3">Before you trust it</h2>
-      <details><summary class="title-3">How do I know the queue is right?</summary><p class="body-3 soft">For simple queues the right answer is known. The tests compare the simulator with three standard results, Erlang C among them, and it lands within 6 percent of each.</p></details>
+      <details><summary class="title-3">How do I know the queue is right?</summary><p class="body-3 soft">For simple queues the right answer is known. The tests compare the simulator with three standard results, Erlang C among them, and averaged over five long runs it lands within 2 percent of each.</p></details>
       <details><summary class="title-3">What does it assume?</summary><p class="body-3 soft">Students need 2 minutes to walk over and then trickle in, about 4 minutes later on average. They wait for the next free counter, and nobody gives up. These are assumptions, not data from a college. Your own counts matter most, so time the counter for a few minutes.</p></details>
       <details><summary class="title-3">Does moving a break move a class?</summary><p class="body-3 soft">Yes. The class before it ends earlier or later by the same few minutes. If a group has a lab or a shared teacher and cannot move, tick “Cannot move” and it will leave that group alone.</p></details>
       <details><summary class="title-3">Would another counter not be simpler?</summary><p class="body-3 soft">Sometimes. The result tells you how many counters would do the same job, so that you can compare the two.</p></details>

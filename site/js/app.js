@@ -36,7 +36,7 @@ $('[data-example]').onclick = () => { plan = copyOf(EXAMPLE); drawForm(); change
 function changed(wait) {
   const bad = problems(plan); $$('[data-err]').forEach((p) => (p.textContent = '')); $$('[aria-invalid]').forEach((x) => x.removeAttribute('aria-invalid'));
   for (const [field, text] of bad) { const row = field.match(/^(?:name|size|start)(\d)$/), p = $(`[data-err="${row ? `g${row[1]}` : field}"]`); if (p && !p.textContent) p.textContent = text; document.getElementById(field)?.setAttribute('aria-invalid', 'true'); }
-  clearTimeout(timer); if (bad.length) return; save(); $('#finding').classList.add('busy'); timer = setTimeout(() => worker.postMessage({ id: ++ask, groups: plan.groups, options: options() }), wait);
+  clearTimeout(timer); if (bad.length) return; save(); $$('#finding, #short').forEach((x) => x.classList.add('busy')); timer = setTimeout(() => worker.postMessage({ id: ++ask, groups: plan.groups, options: options() }), wait);
 }
 const save = () => history.replaceState(null, '', write(plan));
 worker.onmessage = ({ data }) => { if (data.id !== ask) return; result = data.result; show(); };
@@ -47,17 +47,19 @@ const moves = () => plan.groups.map((g, i) => ({ g, i, d: result.starts[i] - res
 const listed = (a) => (a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a.at(-1)}`);
 const sentence = () => `Move ${listed(moves().map((m) => `${m.g.name} ${by(m.d)}`))}`;
 function show() {
-  const f = $('#finding'), b = Math.round(result.before.missed), a = Math.round(result.after.missed), n = moves(), extra = result.counters - plan.counters; f.classList.remove('busy');
+  const f = $('#finding'), b = Math.round(result.before.missed), a = Math.round(result.after.missed), n = moves(), extra = result.counters - plan.counters; $$('#finding, #short').forEach((x) => x.classList.remove('busy'));
   const pair = `<p class="pair num"><span><b class="heading-2">${b}</b><span class="body-6 soft">miss lunch today</span></span><span><b class="heading-2">${a}</b><span class="body-6 soft">after the change</span></span></p>`;
   const more = extra > 0 ? `<p class="body-6 soft">Without moving anyone, it would take ${result.counters} counters instead of ${plan.counters}.</p>` : '';
   f.innerHTML = result.fine ? `<p class="heading-5">This timetable already works</p><p class="body-3 soft">On an average day ${b ? `about ${some(b, 'student')} of ${result.total} run` : `nobody of ${result.total} runs`} out of time. There is no need to change it.</p>`
     : !n.length ? `<p class="heading-5">Moving breaks does not help here</p><p class="body-3 soft">${b} of ${result.total} students miss lunch on an average day.</p>${more}`
     : `<p class="heading-5">${esc(sentence())}</p>${pair}${result.enough ? '' : '<p class="body-6">This is the best three moves can do. The line is still too long.</p>'}${more}`;
+  $('#short').innerHTML = `<p class="title-3">${n.length ? esc(sentence()) : result.fine ? 'This timetable already works' : 'Moving breaks does not help here'}</p><p class="body-6 soft num">${b} miss lunch today${n.length ? `, ${a} after the change` : ''}</p><button class="btn plain button-sm" type="button">Watch it play</button>`;
+  $('#short button').onclick = () => { t = from(); playing = !still; last = 0; drawPlayer(); $('.floor').scrollIntoView(); };
   typical(); drawSheet();
 }
 /** Play the day that is closest to the average, so the picture and the numbers agree. */
 function typical() {
-  let best = null; for (let s = 101; s <= 140; s++) { const p = students(plan.groups, options(), s), m = [result.now, result.starts].map((x) => measure(p, x, play(p, x, options()), options()).missed), off = Math.abs(m[0] - result.before.missed) + 3 * Math.abs(m[1] - result.after.missed); if (!best || off < best.off) best = { p, off }; }
+  let best = null; for (let s = 101; s <= 300 && !(best && best.off < 0.6); s++) { const p = students(plan.groups, options(), s), m = [result.now, result.starts].map((x) => measure(p, x, play(p, x, options()), options()).missed), off = Math.abs(m[0] - result.before.missed) + 3 * Math.abs(m[1] - result.after.missed); if (!best || off < best.off) best = { p, off }; }
   const same = !moves().length; [result.now, result.starts].forEach((starts, i) => { scenes[i].load(best.p, plan.groups, starts, options()); scenes[i].labels = starts.map((s, g) => (i && s !== result.now[g] ? `${clock(s)}, ${by(s - result.now[g]).replace('minutes', 'min')}` : clock(s))); });
   $('#new').closest('figure').hidden = same; $('.floor').classList.toggle('one', same); size(); t = still ? to() : from(); playing = !still; last = 0; drawPlayer();
 }

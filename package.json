@@ -5,5 +5,6 @@
   "type": "module",
   "description": "Plays your college's lunch queue and finds the smallest timetable change that gets everyone fed.",
   "license": "MIT",
-  "scripts": { "dev": "node scripts/serve.mjs", "test": "node --test" }
+  "scripts": { "dev": "node scripts/serve.mjs", "test": "node --test",
+    "accuracy": "node scripts/accuracy.mjs" }
 }

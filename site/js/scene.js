@@ -2,7 +2,8 @@
 // queue, get food at a counter, then fill their seat. A full seat had time to eat. A red ring did not.
 import { left, play } from './queue.js';
 
-export const COLOURS = ['#2f62c9', '#c9640c', '#0c8081', '#b03a86', '#6e7f16', '#6a4db8', '#8f4a22', '#2b7a4b'];
+// The first five stay distinct for people with any type of colour blindness, in every pair. Groups are also named beside their seats.
+export const COLOURS = ['#3086e8', '#8f4a22', '#5f9711', '#6818d8', '#d81891', '#0b7a75', '#b07d00', '#1d3f8f'];
 const DOT = 8, R = 3, QUEUE_TOP = 48, LABEL = 24, GAP = 12, WALK = 1.2, RED = '#c1271b';
 const ease = (x) => 1 - (1 - x) ** 3;
 
