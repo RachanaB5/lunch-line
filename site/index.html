@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lunch Line: fix your college's lunch queue</title>
+  <meta name="description" content="Enter your college's break times. Lunch Line plays the queue, then finds the smallest timetable change that gets nearly everyone fed. Free, with no sign up.">
+  <meta name="theme-color" content="#eef2f5">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Lunch Line">
+  <meta property="og:description" content="Find the smallest timetable change that gets your college fed.">
+  <meta property="og:image" content="https://lunch-line-tool.vercel.app/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <a class="skip button-sm" href="#main">Skip to content</a>
+  <header class="nav wrap">
+    <a class="brand body-4" href="./"><img src="favicon.svg" alt="" width="24" height="24">Lunch Line</a>
+    <nav class="title-4" aria-label="Main"><a href="#yours" data-go>Your college</a><a href="#proposal" data-go>The proposal</a><a href="#how" data-go>How it works</a></nav>
+  </header>
+  <main id="main">
+    <section class="hero wrap">
+      <div>
+        <h1 class="heading-1">Stop spending lunch<br>standing in line</h1>
+        <p class="title-2 soft">Enter your college’s break times. Lunch Line plays the queue, then finds the smallest timetable change that gets nearly everyone fed.</p>
+        <p class="go"><a class="btn main button-md" href="#yours" data-go>Try your college</a><span class="body-6 soft">Free, with no sign up</span></p>
+      </div>
+      <div class="finding" id="finding" aria-live="polite"><p class="caption-1 soft">Playing the lunch break</p></div>
+    </section>
+
+    <section class="wrap" aria-label="The same lunch break, played with both timetables">
+      <div class="floor">
+        <figure><figcaption><h2 class="title-1">Today’s timetable</h2><p class="caption-1 num" data-live="0"></p></figcaption><canvas id="now" role="img"></canvas></figure>
+        <figure><figcaption><h2 class="title-1">With the change</h2><p class="caption-1 num" data-live="1"></p></figcaption><canvas id="new" role="img"></canvas></figure>
+      </div>
+      <div class="player"><button class="btn main icon" type="button" data-play aria-label="Play"></button><input type="range" id="time" min="0" max="1000" value="0" aria-label="Time of day"><output class="title-1 num" data-clock></output></div>
+      <p class="key caption-1 soft"><span><i class="full"></i>Had time to eat</span><span><i class="ring"></i>Ran out of time</span><span>Each dot is one student. The two sides have the same students.</span></p>
+    </section>
+
+    <section class="band wrap split" id="yours">
+      <div class="lead"><h2 class="heading-3">Your college’s lunch</h2><p class="body-3 soft">The numbers here are a made up example. Replace them with yours. Everything stays in your browser.</p>
+        <div class="canteen">
+          <div class="field"><label class="title-4" for="counters">Counters open</label><input id="counters" type="number" inputmode="numeric" min="1" max="30"><p class="err caption-1" data-err="counters"></p></div>
+          <div class="field"><label class="title-4" for="minutes">Length of the break</label><div class="unit"><input id="minutes" type="number" inputmode="numeric" min="15" max="120"><span class="body-6 soft">minutes</span></div><p class="err caption-1" data-err="minutes"></p></div>
+          <div class="field"><label class="title-4" for="eat">Time needed to eat</label><div class="unit"><input id="eat" type="number" inputmode="numeric" min="5" max="60"><span class="body-6 soft">minutes</span></div><p class="err caption-1" data-err="eat"></p></div>
+          <div class="field"><label class="title-4" for="seconds">Time to serve one student</label><div class="unit"><input id="seconds" type="number" inputmode="numeric" min="2" max="120"><span class="body-6 soft">seconds</span><button class="btn plain button-sm" type="button" data-timer>Time it</button></div><p class="err caption-1" data-err="seconds"></p></div>
+        </div>
+        <div class="timer" hidden><p class="body-3">Stand near one counter. Tap each time a student leaves it with food.</p><button class="btn main button-md" type="button" data-tap>Tap</button><p class="caption-1 num" data-taps role="status"></p><button class="btn plain button-sm" type="button" data-use disabled>Use this time</button></div>
+      </div>
+      <div>
+        <div class="groups" role="group" aria-label="Groups of students"></div>
+        <p class="err caption-1" data-err="groups"></p>
+        <p class="go"><button class="btn plain button-md" type="button" data-add>Add a group</button><button class="btn plain button-md" type="button" data-example>Back to the example</button></p>
+      </div>
+    </section>
+
+    <section class="band tag"><p class="wrap heading-2">Your canteen may be big enough<br>Everyone just arrives at once</p></section>
+
+    <section class="band wrap split" id="proposal">
+      <div class="lead"><h2 class="heading-3">Take it to the office</h2><p class="body-3 soft">One page with the change, the reason and the evidence. Print it, or send the link so that they can play it themselves.</p>
+        <div class="field"><label class="title-4" for="college">Name of your college</label><input id="college" type="text" maxlength="80" autocomplete="organization"></div>
+        <p class="go"><button class="btn main button-md" type="button" data-print>Print or save as PDF</button><button class="btn plain button-md" type="button" data-link>Copy link</button></p><p class="caption-1 soft" data-linked role="status"></p>
+      </div>
+      <article class="sheet" id="sheet" aria-label="The proposal"></article>
+    </section>
+
+    <section class="band wrap split" id="how">
+      <div class="lead"><h2 class="heading-3">How it finds the change</h2><p class="body-3 soft">It is a queue simulation with a search on top. No AI, no server and no sign up.</p></div>
+      <dl>
+        <div><dt class="title-3">It plays your lunch</dt><dd class="body-3">Every student walks over, joins the line and waits for the next free counter. If too little time is left to eat, that student counts as missing lunch.</dd></div>
+        <div><dt class="title-3">It tries small moves</dt><dd class="body-3">Breaks move in 5 minute steps, by up to half an hour. It tries one group first, then two, then three, and stops at the smallest change that feeds 98 of every 100.</dd></div>
+        <div><dt class="title-3">It checks on new days</dt><dd class="body-3">The search practises on 3 days. The numbers you see come from 40 other days, so a lucky day cannot win.</dd></div>
+      </dl>
+    </section>
+
+    <section class="band wrap faq" id="questions">
+      <h2 class="heading-3">Before you trust it</h2>
+      <details><summary class="title-3">How do I know the queue is right?</summary><p class="body-3 soft">For simple queues the right answer is known. The tests compare the simulator with three standard results, Erlang C among them, and it lands within 6 percent of each.</p></details>
+      <details><summary class="title-3">What does it assume?</summary><p class="body-3 soft">Students need 2 minutes to walk over and then trickle in, about 4 minutes later on average. They wait for the next free counter, and nobody gives up. These are assumptions, not data from a college. Your own counts matter most, so time the counter for a few minutes.</p></details>
+      <details><summary class="title-3">Does moving a break move a class?</summary><p class="body-3 soft">Yes. The class before it ends earlier or later by the same few minutes. If a group has a lab or a shared teacher and cannot move, tick “Cannot move” and it will leave that group alone.</p></details>
+      <details><summary class="title-3">Would another counter not be simpler?</summary><p class="body-3 soft">Sometimes. The result tells you how many counters would do the same job, so that you can compare the two.</p></details>
+      <details><summary class="title-3">Can I use it for something other than lunch?</summary><p class="body-3 soft">Yes, for any place where groups arrive on a timetable, such as buses, exam halls or a hostel mess.</p></details>
+    </section>
+
+    <section class="band wrap end"><h2 class="heading-3">How long was your line today?</h2><a class="btn main button-md" href="#yours" data-go>Try your college</a></section>
+  </main>
+  <footer><div class="wrap body-6 soft"><p>Made by Rachana for Cosmo Hacks 2026</p><ul><li><a class="link" href="privacy.html">Privacy</a></li><li><a class="link" href="terms.html">Terms</a></li><li><a class="link" href="https://github.com/RachanaB5/lunch-line" target="_blank" rel="noopener">Source code</a></li></ul></div></footer>
+  <noscript><p class="wrap body-3">Lunch Line plays the queue with JavaScript. Please turn it on.</p></noscript>
+</body>
+</html>

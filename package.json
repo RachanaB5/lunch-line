@@ -1,0 +1,9 @@
+{
+  "name": "lunch-line",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Plays your college's lunch queue and finds the smallest timetable change that gets everyone fed.",
+  "license": "MIT",
+  "scripts": { "dev": "node scripts/serve.mjs", "test": "node --test" }
+}
