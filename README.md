@@ -66,7 +66,7 @@ npm run dev    # http://localhost:8081
 
 ## Earlier work
 
-Made for Cosmo Hacks 2026, for college students. The random number function and the idea of testing a queue against known formulas come from my [Triage Lab](https://github.com/RachanaB5/triage-lab), an emergency room simulator. Everything else was written for this project, with an AI coding assistant.
+Made for Cosmo Hacks 2026, for college students. The random number function and the idea of testing a queue against known formulas come from my [Triage Lab](https://github.com/RachanaB5/triage-lab), an emergency room simulator. Everything else was written for this project.
 
 ## Licence
 
